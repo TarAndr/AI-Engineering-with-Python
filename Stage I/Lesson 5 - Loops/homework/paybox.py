@@ -1,3 +1,5 @@
+# paybox.py
+
 # ჩავთვალოთ რომ გვაქვს აპარატი, რომელშიც უნდა გადავიხადოთ რაღაც სერვისის გადასახადი, 
 # რომლის ღირებულებაც არის 50 ლარი, ხოლო აპარატი იღებს მხოლოდ 5, 10 და 20 ლარიან 
 # კუპიურებს და გვიბრუნებს ასევე ხურდას.
@@ -11,22 +13,22 @@
 # 20 ლარიანს, დაუწეროს რომ ეკუთვნის 10 ლარი ხურდა.
 
 PAYABLE_AMOUNT = 50
-BANKNOTE_DENOMINATIONS = "5, 10, 20"
+BANKNOTE_DENOMINATIONS = "|5|, |10|, |20|"
 
-print("paybox".upper().center(33, "$"))
+print("paybox".upper().center(33, "₾"))
 
 paid = 0
 
 while paid < PAYABLE_AMOUNT:
-    print(f"\nPayable amount: {PAYABLE_AMOUNT - paid}")
+    print(f"\nPayable amount: {PAYABLE_AMOUNT - paid} GEL")
 
     banknote = input("Enter banknote: ")
-    while not banknote.isdigit() or banknote not in BANKNOTE_DENOMINATIONS:
-        banknote = input(f"Please enter valid banknote {BANKNOTE_DENOMINATIONS}: ")
+    while not (banknote.isascii() and banknote.isdigit() and f"|{banknote}|" in BANKNOTE_DENOMINATIONS):
+        banknote = input(f"Please enter valid banknote ({BANKNOTE_DENOMINATIONS.replace('|', '')}): ")
     
     paid += int(banknote)
 
-print("\nAmount paid. Thank you!")
+print(f"\nAmount paid: {paid} GEL. Thank you!")
 
 if paid > PAYABLE_AMOUNT:
-    print(f"Change: {paid - PAYABLE_AMOUNT}.")
+    print(f"Change: {paid - PAYABLE_AMOUNT} GEL.")

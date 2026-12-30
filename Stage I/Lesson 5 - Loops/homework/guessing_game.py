@@ -1,3 +1,5 @@
+# guessing_game.py
+
 # დაწერეთ თამაში guessing game 
 
 # თამაშის ლოგიკა მდგომარეობს შემდეგში:
@@ -15,27 +17,28 @@ import random
 START_NUM = 1
 END_NUM = 100
 LIVE_CNT = 5
-GUESS_NUM = random.randint(START_NUM, END_NUM)
 
-print("guessing game".upper().center(33, "-"))
+secret_num = random.randint(START_NUM, END_NUM)
+
+print("guessing game".upper().center(33, "?"))
 
 for live in range(LIVE_CNT, 0, -1):
-    print(f"\nLive left: {live}")
+    print(f"\nLives left: {live}")
     
     user_answer = input(f"Enter number from {START_NUM} to {END_NUM}: ")
-    while not user_answer.isdigit() or int(user_answer) < START_NUM or int(user_answer) > END_NUM:
+    while not (user_answer.isascii() and user_answer.isdigit() and START_NUM <= int(user_answer) <= END_NUM):
         user_answer = input(f"Please enter number from {START_NUM} to {END_NUM}: ")
     
-    print(f"Yor answer: {user_answer}")
+    print(f"Your answer: {user_answer}")
     
     user_answer = int(user_answer)
     
-    if user_answer == GUESS_NUM:
+    if user_answer == secret_num:
         print("You won".center(33, "!"))
         break
-    elif user_answer < GUESS_NUM:
+    elif user_answer < secret_num:
         print("Too low.")
-    elif user_answer > GUESS_NUM:
-        print("Too hight.")
+    elif user_answer > secret_num:
+        print("Too high.")
 else:
-    print("\nYou lost, game over.")
+    print(f"\nYou lost! The secret number was {secret_num}. Game over.")
