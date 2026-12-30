@@ -35,34 +35,28 @@ persons = [
 # ციკლი უნდა გაჩერდეს იმ შემთხვევაში თუ მომხმარებელი შემოიყვანს სიტყვას "stop".
 
 STOP_WORD = "stop"
-NAME_INDEX = 0
-SURNAME_INDEX = 1
-AGE_INDEX = 2
 
 while True:
-    has_name = False
-    has_surname = False
-    
-    name = input("Enter person name: ")
-    if name == STOP_WORD:
+    name = input(f"\nEnter person name (or '{STOP_WORD}' to exit): ").strip()
+    if name.lower() == STOP_WORD.lower():
         break
-    
-    for person in persons:
-        if name.lower() == person[NAME_INDEX].lower():
-            has_name = True
+
+    for p_name, _, _ in persons:
+        if name.lower() == p_name.lower():
+            surname = input("Enter person surname: ").strip()
+            if surname.lower() == STOP_WORD.lower():
+                break
+
+            for f_name, f_surname, f_age in persons:
+                if name.lower() == f_name.lower() and surname.lower() == f_surname.lower():
+                    print(f"Person: {f_name} {f_surname}\nAge: {f_age}")
+                    break
+            else:
+                print(f"Person {name} {surname} not in the list.")
             break
-        
-    if has_name:
-        surname = input("Enter person surname: ")
-        if surname == STOP_WORD:
-            break
-        
-        for person in persons:
-            if name.lower() == person[NAME_INDEX].lower() and surname.lower() == person[SURNAME_INDEX].lower():
-                has_surname = True
-                print(f"Person: {person[NAME_INDEX]} {person[SURNAME_INDEX]}\nAge: {person[AGE_INDEX]}")
-        
-        if not has_surname:
-            print(f"Person {name} {surname} not in the list")
     else:
-        print(f"Person with name {name} not in the list")
+        print(f"Person with name {name} not in the list.")
+        continue
+
+    if surname.lower() == STOP_WORD.lower():
+        break

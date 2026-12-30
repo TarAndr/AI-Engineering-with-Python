@@ -4,10 +4,10 @@
 
 import random
 
-first_lst = [random.randint(-50, 50) for _ in range(20)]
+numbers = [random.randint(-50, 50) for _ in range(20)]
 
-second_list = [i for i in first_lst if i % 2 == 0]
+even_numbers = [i for i in numbers if i % 2 == 0]
 
-print("Original list:", first_lst)
+print("Original list:", numbers)
 
-print("New list:", second_list)
+print("New list:", even_numbers)

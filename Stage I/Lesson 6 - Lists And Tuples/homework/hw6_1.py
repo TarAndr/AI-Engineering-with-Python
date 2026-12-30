@@ -5,9 +5,14 @@ import random
 
 int_lst = [random.randint(1, 999) for _ in range(99)]
 
-sum = 0
-for i in int_lst:
-    sum += i
+total = 0
+count = 0
 
-print("List items summ is:", sum)
-print("Average is:", sum // len(int_lst))
+for num in int_lst:
+    total += num
+    count += 1
+
+average = total / count
+
+print(f"List items sum is: {total}")
+print(f"Average is: {average:.2f}")
